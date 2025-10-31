@@ -1,24 +1,28 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import React from "react";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 export const unstable_settings = {
-  anchor: '(tabs)',
+  initialRouteName: "index",
 };
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+export const screenOptions = {
+  headerShown: false,
+  title: "InTouch", // replaces "(tabs)" label
+};
 
+
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <SafeAreaProvider>
       <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+        <Stack.Screen name="index" options={{ title: "Home" }} />
+        <Stack.Screen name="families" options={{ title: "Families" }} />
+        <Stack.Screen name="questions" options={{ title: "Questions" }} />
+        <Stack.Screen name="answer" options={{ title: "Answer" }} />
+        <Stack.Screen name="login" options={{ title: "Login" }} />
       </Stack>
       <StatusBar style="auto" />
-    </ThemeProvider>
+    </SafeAreaProvider>
   );
 }
